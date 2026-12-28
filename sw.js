@@ -1,6 +1,6 @@
 // Service worker do Caderno de Receitas: guarda os arquivos no aparelho para funcionar offline.
 // Ao publicar uma versão nova do catálogo, troque o número em VERSION para forçar a atualização.
-const VERSION = 'receitas-v1';
+const VERSION = 'receitas-v2';
 const ARQUIVOS = ['./', './index.html', './receitas.json', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('receitas-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
